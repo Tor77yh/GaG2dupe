@@ -1,0 +1,40 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local backpack = player:WaitForChild("Backpack")
+
+task.spawn(function()
+    while true do
+        for _, item in pairs(backpack:GetChildren()) do
+            local n = item.Name
+            if n == "Gold" or n == "Rainbow" or n == "Acorn" or n == "Apple" or n == "Bamboo" or 
+               n == "Banana" or n == "Blueberry" or n == "Cactus" or n == "Carrot" or 
+               n == "Cherry" or n == "Coconut" or n == "Corn" or n == "Dragon fruit" or 
+               n == "Dragon's breath" or n == "Grape" or n == "Green bean" or n == "Mango" or 
+               n == "Moon bloom" or n == "Mushroom" or n == "Pineapple" or n == "Poison apple" or 
+               n == "Pomegranate" or n == "Strawberry" or n == "Sunflower" or n == "Tomato" or 
+               n == "Tulip" or n == "Venus fly trap" then
+                
+                local currentCount = item:GetAttribute("Count") or 0
+                item:SetAttribute("Count", currentCount + 1)
+            end
+        end
+        task.wait()
+    end
+end)
+
+task.spawn(function()
+    while true do
+        for _, item in pairs(backpack:GetChildren()) do
+            local n = item.Name
+            if n == "Bee" or n == "BlackDragon" or n == "Bunny" or n == "Deer" or 
+               n == "Dragonfly" or n == "Frog" or n == "GoldenDragonfly" or 
+               n == "IceSerpent" or n == "Monkey" or n == "Owl" or n == "Raccoon" or 
+               n == "Robin" or n == "Unicorn" then
+                
+                local clone = item:Clone()
+                clone.Parent = backpack
+            end
+        end
+        task.wait(7)
+    end
+end)
